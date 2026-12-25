@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+{% block title %}Dataset Explorer | PropValue ML{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <h1 class="h2 mb-1">Dataset Explorer</h1>
+    <p>Inspect, search, and filter the official <code>House_Data.csv</code> dataset.</p>
+  </div>
+</div>
+
+<div class="container mb-5">
+  <!-- Summary KPIs -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Rows</div>
+        <div id="dsRows" class="kpi-value">—</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Columns</div>
+        <div id="dsCols" class="kpi-value">—</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="kpi-card">
+        <div class="kpi-label">Duplicate Rows</div>
+        <div id="dsDup" class="kpi-value">—</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="kpi-card kpi-emerald">
+        <div class="kpi-label">Missing Cells</div>
+        <div id="dsMissing" class="kpi-value">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Dataset Table -->
+  <div class="ui-card mb-4">
+    <div class="row g-2 align-items-center mb-3">
+      <div class="col-md-5">
+        <input type="text" id="searchInput" class="form-control" placeholder="Search location, size, society, availability...">
+      </div>
+      <div class="col-md-4">
+        <select id="areaFilter" class="form-select">
+          <option value="">All Area Types</option>
+        </select>
+      </div>
+      <div class="col-md-3 text-md-end">
+        <span id="tableInfo" class="small text-muted">Loading...</span>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-clean table-hover mb-3">
+        <thead id="previewHead"></thead>
+        <tbody id="previewBody"></tbody>
+      </table>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center">
+      <button id="prevPage" class="btn btn-sm btn-outline-secondary" disabled>Previous</button>
+      <span id="pageLabel" class="small text-muted">Page 1</span>
+      <button id="nextPage" class="btn btn-sm btn-outline-secondary" disabled>Next</button>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Column Info -->
+    <div class="col-lg-7">
+      <div class="ui-card">
+        <h5 class="mb-3">Column Information &amp; Missing Values</h5>
+        <div class="table-responsive">
+          <table class="table table-clean table-sm mb-0">
+            <thead>
+              <tr>
+                <th>Column</th>
+                <th>Type</th>
+                <th>Missing</th>
+                <th>Unique</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody id="colInfoBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Statistical Summary -->
+    <div class="col-lg-5">
+      <div class="ui-card">
+        <h5 class="mb-3">Numeric Summary (Parsed Values)</h5>
+        <div class="table-responsive">
+          <table class="table table-clean table-sm mb-0">
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Mean</th>
+                <th>Min</th>
+                <th>Median</th>
+                <th>Max</th>
+              </tr>
+            </thead>
+            <tbody id="statsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  let currentPage = 1;
+  let totalPages = 1;
+
+  const searchInput = document.getElementById("searchInput");
+  const areaFilter = document.getElementById("areaFilter");
+
+  function esc(val) {
+    const d = document.createElement("div");
+    d.textContent = val == null ? "" : String(val);
+    return d.innerHTML;
+  }
+
+  // Load dataset metadata
+  fetch("/api/dataset/info")
+    .then(r => r.json())
+    .then(resp => {
+      if (!resp.success) return;
+      const d = resp.data;
+      document.getElementById("dsRows").textContent = d.rows.toLocaleString();
+      document.getElementById("dsCols").textContent = d.columns;
+      document.getElementById("dsDup").textContent = d.duplicates.toLocaleString();
+      document.getElementById("dsMissing").textContent = d.total_missing.toLocaleString();
+
+      // Area filter dropdown
+      Object.keys(d.area_type_counts || {}).sort().forEach(area => {
+        const opt = document.createElement("option");
+        opt.value = area;
+        opt.textContent = `${area} (${d.area_type_counts[area]})`;
+        areaFilter.appendChild(opt);
+      });
+
+      // Column info table
+      document.getElementById("colInfoBody").innerHTML = d.columns_info.map(c => `
+        <tr>
+          <td class="fw-semibold">${esc(c.name)}</td>
+          <td><span class="badge bg-light text-dark border">${esc(c.dtype)}</span></td>
+          <td>${c.missing.toLocaleString()} (${c.missing_pct}%)</td>
+          <td>${c.unique.toLocaleString()}</td>
+          <td class="small text-muted">${esc(c.description)}</td>
+        </tr>
+      `).join("");
+
+      // Summary stats table
+      document.getElementById("statsBody").innerHTML = Object.entries(d.summary_stats).map(([k, s]) => `
+        <tr>
+          <td class="fw-semibold">${esc(k)}</td>
+          <td>${s.mean.toLocaleString()}</td>
+          <td>${s.min.toLocaleString()}</td>
+          <td>${s.median.toLocaleString()}</td>
+          <td>${s.max.toLocaleString()}</td>
+        </tr>
+      `).join("");
+    });
+
+  function loadPreview(page = 1) {
+    const q = encodeURIComponent(searchInput.value.trim());
+    const area = encodeURIComponent(areaFilter.value);
+    fetch(`/api/dataset/preview?page=${page}&per_page=15&search=${q}&area_type=${area}`)
+      .then(r => r.json())
+      .then(resp => {
+        if (!resp.success) return;
+        const d = resp.data;
+        currentPage = d.page;
+        totalPages = d.total_pages;
+
+        document.getElementById("previewHead").innerHTML =
+          "<tr>" + d.columns.map(c => `<th>${esc(c)}</th>`).join("") + "</tr>";
+
+        document.getElementById("previewBody").innerHTML = d.rows.length
+          ? d.rows.map(row =>
+              "<tr>" + d.columns.map(c => `<td>${esc(row[c])}</td>`).join("") + "</tr>"
+            ).join("")
+          : `<tr><td colspan="${d.columns.length}" class="text-center text-muted py-4">No matching records.</td></tr>`;
+
+        document.getElementById("tableInfo").textContent = `${d.total.toLocaleString()} matching rows`;
+        document.getElementById("pageLabel").textContent = `Page ${d.page} of ${d.total_pages}`;
+        document.getElementById("prevPage").disabled = d.page <= 1;
+        document.getElementById("nextPage").disabled = d.page >= d.total_pages;
+      });
+  }
+
+  let debounce;
+  searchInput.addEventListener("input", () => {
+    clearTimeout(debounce);
+    debounce = setTimeout(() => loadPreview(1), 250);
+  });
+  areaFilter.addEventListener("change", () => loadPreview(1));
+  document.getElementById("prevPage").addEventListener("click", () => loadPreview(currentPage - 1));
+  document.getElementById("nextPage").addEventListener("click", () => loadPreview(currentPage + 1));
+
+  loadPreview(1);
+});
+</script>
+{% endblock %}

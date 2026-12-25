@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block title %}Home | House Price Prediction System{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <div class="hero-badge">
+          <i class="fa-solid fa-brain"></i> Supervised Machine Learning • 10-Stage Lifecycle
+        </div>
+        <h1>Smart Residential House Price Prediction</h1>
+        <p class="hero-subtitle mb-4">
+          An academic, beginner-friendly full-stack property valuation platform trained on
+          <strong>House_Data.csv</strong> (13,320 real estate records). Explore data, inspect all
+          10 ML lifecycle notebooks, and generate real model-powered price estimates.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{{ url_for('prediction_page') }}" class="btn btn-emerald btn-lg">
+            <i class="fa-solid fa-calculator me-2"></i>Predict Now
+          </a>
+          <a href="{{ url_for('lifecycle_page') }}" class="btn btn-outline-light btn-lg">
+            <i class="fa-solid fa-diagram-project me-2"></i>View ML Lifecycle
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="hero-card">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <span class="small text-uppercase fw-semibold text-white-50">Project Snapshot</span>
+            <span class="badge bg-success-subtle text-success">Regression</span>
+          </div>
+          <!-- Clean Real Estate SVG Illustration -->
+          <svg viewBox="0 0 360 190" class="w-100 rounded-3 mb-3" style="background:#0f172a;border:1px solid rgba(255,255,255,0.08);">
+            <rect x="0" y="150" width="360" height="40" fill="#1e293b"/>
+            <!-- Buildings -->
+            <rect x="38" y="88" width="52" height="62" rx="4" fill="#1e3a8a"/>
+            <rect x="102" y="54" width="68" height="96" rx="4" fill="#1d4ed8"/>
+            <rect x="182" y="72" width="60" height="78" rx="4" fill="#059669"/>
+            <rect x="254" y="96" width="66" height="54" rx="4" fill="#334155"/>
+            <!-- Roof accent -->
+            <polygon points="102,54 136,28 170,54" fill="#10b981"/>
+            <!-- Windows -->
+            <g fill="rgba(255,255,255,0.75)">
+              <rect x="116" y="70" width="12" height="12" rx="2"/>
+              <rect x="142" y="70" width="12" height="12" rx="2"/>
+              <rect x="116" y="94" width="12" height="12" rx="2"/>
+              <rect x="142" y="94" width="12" height="12" rx="2"/>
+              <rect x="196" y="88" width="12" height="12" rx="2"/>
+              <rect x="218" y="88" width="12" height="12" rx="2"/>
+              <rect x="196" y="112" width="12" height="12" rx="2"/>
+              <rect x="218" y="112" width="12" height="12" rx="2"/>
+            </g>
+            <!-- Trend Line -->
+            <polyline points="28,132 95,108 165,86 235,62 325,38" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="325" cy="38" r="5" fill="#34d399"/>
+          </svg>
+
+          <div class="row g-2 text-center">
+            <div class="col-4">
+              <div class="p-2 rounded bg-dark bg-opacity-50">
+                <div class="fw-bold text-white fs-5">13,320</div>
+                <div class="text-white-50 small">Records</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-2 rounded bg-dark bg-opacity-50">
+                <div class="fw-bold text-white fs-5">10</div>
+                <div class="text-white-50 small">Notebooks</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-2 rounded bg-dark bg-opacity-50">
+                <div class="fw-bold text-white fs-5">3</div>
+                <div class="text-white-50 small">ML Models</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container my-5">
+  <div class="text-center mb-4">
+    <h2 class="mb-2">Key Project Features</h2>
+    <p class="text-muted">Designed to be simple to understand, explain, execute, and demonstrate.</p>
+  </div>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="ui-card ui-card-hover">
+        <div class="icon-box icon-box-blue"><i class="fa-solid fa-book-open"></i></div>
+        <h5 class="mb-2">10 Separate Notebooks</h5>
+        <p class="text-muted mb-0">
+          Each Machine Learning lifecycle stage lives in its own clean, beginner-friendly Jupyter Notebook ready for manual execution.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="ui-card ui-card-hover">
+        <div class="icon-box icon-box-green"><i class="fa-solid fa-sliders"></i></div>
+        <h5 class="mb-2">Real Model Integration</h5>
+        <p class="text-muted mb-0">
+          Flask loads the exact <code>best_model.joblib</code> and <code>preprocessing_pipeline.joblib</code> generated by your notebooks — zero fake predictions.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="ui-card ui-card-hover">
+        <div class="icon-box icon-box-navy"><i class="fa-solid fa-chart-line"></i></div>
+        <h5 class="mb-2">Analytics &amp; SQLite History</h5>
+        <p class="text-muted mb-0">
+          Inspect real dataset distributions, evaluation metrics (R², MAE, RMSE), feature importance, and logged predictions stored in SQLite.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container my-5">
+  <div class="ui-card">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-4">
+        <h3 class="mb-2">Technology Stack</h3>
+        <p class="text-muted mb-0">Modern, lightweight stack combining Python ML tools with a responsive SaaS-style interface.</p>
+      </div>
+      <div class="col-lg-8">
+        <div class="d-flex flex-wrap gap-2">
+          <span class="badge bg-light text-dark border px-3 py-2 fs-6"><i class="fa-brands fa-python text-primary me-2"></i>Python 3.11+</span>
+          <span class="badge bg-light text-dark border px-3 py-2 fs-6"><i class="fa-solid fa-flask text-dark me-2"></i>Flask</span>
+          <span class="badge bg-light text-dark border px-3 py-2 fs-6"><i class="fa-solid fa-table text-success me-2"></i>Pandas &amp; NumPy</span>
+          <span class="badge bg-light text-dark border px-3 py-2 fs-6"><i class="fa-solid fa-microchip text-primary me-2"></i>Scikit-learn</span>
+          <span class="badge bg-light text-dark border px-3 py-2 fs-6"><i class="fa-solid fa-database text-secondary me-2"></i>SQLite &amp; Joblib</span>
+          <span class="badge bg-light text-dark border px-3 py-2 fs-6"><i class="fa-brands fa-bootstrap text-purple me-2"></i>Bootstrap 5</span>
+          <span class="badge bg-light text-dark border px-3 py-2 fs-6"><i class="fa-solid fa-chart-column text-success me-2"></i>Chart.js</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

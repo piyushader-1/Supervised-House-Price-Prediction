@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}ML Lifecycle | PropValue ML{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <h1 class="h2 mb-1">10-Stage Machine Learning Lifecycle</h1>
+    <p>Every stage is implemented as its own separate Jupyter Notebook inside <code>notebooks/</code>.</p>
+  </div>
+</div>
+
+<div class="container mb-5">
+  <div class="alert alert-success border-success-subtle bg-success-subtle text-dark d-flex align-items-center gap-3 mb-4">
+    <i class="fa-solid fa-play-circle text-success fs-4"></i>
+    <div>
+      <strong>Manual Execution Order:</strong> Open Jupyter Notebook and run files sequentially from
+      <code>01_Problem_Definition.ipynb</code> through <code>10_Model_Monitoring_Maintenance.ipynb</code>.
+    </div>
+  </div>
+
+  <div class="lifecycle-grid">
+    {% for stage in stages %}
+    <div class="stage-card">
+      <div class="stage-connector"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <div class="stage-number mb-0">{{ stage.number }}</div>
+        <span class="badge bg-success-subtle text-success">Stage {{ stage.number }}</span>
+      </div>
+      <h5 class="mt-2 mb-2">{{ stage.title }}</h5>
+      <p class="text-muted small mb-3">{{ stage.description }}</p>
+      <div class="stage-notebook">
+        <i class="fa-regular fa-file-code me-1"></i>{{ stage.notebook }}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

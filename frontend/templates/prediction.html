@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% block title %}Predict House Price | PropValue ML{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+      <div>
+        <h1 class="h2 mb-1">House Price Prediction</h1>
+        <p>Enter property details below to estimate selling price using your trained ML model.</p>
+      </div>
+      {% if model_ready %}
+      <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 align-self-start align-self-md-center">
+        <i class="fa-solid fa-circle-check me-1"></i> Model Ready
+      </span>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="container mb-5">
+  {% if not model_ready %}
+  <div class="alert alert-warning border-warning d-flex align-items-start gap-3 mb-4" role="alert">
+    <i class="fa-solid fa-triangle-exclamation fs-4 mt-1"></i>
+    <div>
+      <strong>Machine Learning model not found. Please execute the required Jupyter Notebooks first.</strong>
+      <div class="small mt-1">
+        Run Notebooks <code>01</code> through <code>08</code> in order to generate
+        <code>models/best_model.joblib</code> and <code>models/preprocessing_pipeline.joblib</code>.
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="row g-4 align-items-stretch">
+    <!-- Input Form -->
+    <div class="col-lg-7">
+      <div class="ui-card">
+        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+          <h4 class="mb-0 fs-5"><i class="fa-solid fa-building text-primary me-2"></i>Property Details</h4>
+          <span class="small text-muted">All fields required</span>
+        </div>
+
+        <div id="predictionError" class="alert alert-danger d-none d-flex align-items-start gap-2" role="alert">
+          <i class="fa-solid fa-circle-exclamation mt-1"></i>
+          <div>
+            <strong class="d-block">Prediction Failed</strong>
+            <span id="predictionErrorText" class="small"></span>
+          </div>
+        </div>
+
+        <form id="predictionForm" novalidate>
+          <div class="row g-3">
+            <div class="col-12">
+              <label for="location" class="form-label">Property Location</label>
+              <select id="location" class="form-select" required>
+                <option value="">Loading locations...</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label for="area_type" class="form-label">Area Type</label>
+              <select id="area_type" class="form-select" required>
+                <option value="">Loading...</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label for="availability_status" class="form-label">Availability Status</label>
+              <select id="availability_status" class="form-select" required>
+                <option value="Ready To Move">Ready To Move</option>
+                <option value="Under Construction">Under Construction</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label for="total_sqft" class="form-label">Total Square Feet</label>
+              <input type="number" id="total_sqft" class="form-control" min="100" max="50000" step="10" placeholder="e.g., 1450" required>
+              <div class="form-text">Valid range: 100 – 50,000 sq.ft.</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="bhk" class="form-label">Bedrooms (BHK)</label>
+              <input type="number" id="bhk" class="form-control" min="1" max="20" value="2" required>
+              <div class="form-text">Valid range: 1 – 20 bedrooms</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="bath" class="form-label">Bathrooms</label>
+              <input type="number" id="bath" class="form-control" min="1" max="20" value="2" required>
+            </div>
+
+            <div class="col-md-6">
+              <label for="balcony" class="form-label">Balconies</label>
+              <input type="number" id="balcony" class="form-control" min="0" max="10" value="1" required>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 mt-4 pt-2 border-top">
+            <button type="submit" id="predictBtn" class="btn btn-emerald flex-grow-1">
+              <i class="fa-solid fa-wand-magic-sparkles me-2"></i>Predict Price
+            </button>
+            <button type="button" id="resetBtn" class="btn btn-outline-secondary px-4">
+              <i class="fa-solid fa-rotate-left me-1"></i>Reset
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Prediction Result -->
+    <div class="col-lg-5">
+      <div id="resultPlaceholder" class="ui-card d-flex flex-column justify-content-center align-items-center text-center py-5">
+        <div class="icon-box icon-box-green" style="width:68px;height:68px;font-size:1.7rem;">
+          <i class="fa-solid fa-house-circle-check"></i>
+        </div>
+        <h5 class="mb-2">Estimated Price Appears Here</h5>
+        <p class="text-muted small mb-0" style="max-width:300px;">
+          Fill in the property details and click <strong>Predict Price</strong> to get a real estimate from your trained regression model.
+        </p>
+      </div>
+
+      <div id="resultBox" class="result-card h-100 d-none d-flex flex-column justify-content-between">
+        <div>
+          <div class="text-white-50 small text-uppercase fw-semibold mb-1">Estimated Market Price</div>
+          <div id="resPriceFormatted" class="result-price">—</div>
+          <div id="resPriceLakhs" class="text-white-50 small mb-4">—</div>
+
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <div class="result-meta">
+                <div class="text-white-50 small">Rate / sq.ft.</div>
+                <div id="resPriceSqft" class="fw-semibold text-white">—</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="result-meta">
+                <div class="text-white-50 small">Model Used</div>
+                <div id="resModel" class="fw-semibold text-white small">—</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-meta mb-3">
+            <div class="text-white-50 small mb-1">Property Summary</div>
+            <div id="resSummary" class="small text-white">—</div>
+          </div>
+        </div>
+
+        <div class="small text-white-50 border-top border-secondary pt-3 mt-2">
+          <i class="fa-solid fa-circle-info me-1"></i>
+          <span id="resDisclaimer"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prediction History (SQLite) -->
+  <div class="ui-card mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="mb-0"><i class="fa-solid fa-clock-rotate-left text-primary me-2"></i>Recent Prediction History (SQLite)</h5>
+      <span class="badge bg-light text-dark border small">Latest 15</span>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-clean table-hover mb-0">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Location</th>
+            <th>Area Type</th>
+            <th>Sq. Ft.</th>
+            <th>Config</th>
+            <th>Predicted Price</th>
+            <th>Timestamp</th>
+          </tr>
+        </thead>
+        <tbody id="historyTableBody">
+          <tr><td colspan="7" class="text-center text-muted py-3">Loading history...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/prediction.js') }}"></script>
+{% endblock %}

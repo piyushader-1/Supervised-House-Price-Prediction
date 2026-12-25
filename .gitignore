@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+
+# Environment variables
+.env
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Generated ML artifacts (created when user runs notebooks)
+models/*.joblib
+models/model_metadata.json
+data/processed/*.csv
+reports/figures/*.png
+reports/model_comparison.csv
+reports/evaluation_report.json
+
+# SQLite database
+database/*.db
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

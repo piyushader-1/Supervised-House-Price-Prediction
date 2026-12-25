@@ -1,0 +1,255 @@
+{% extends "base.html" %}
+{% block title %}About Project | PropValue ML{% endblock %}
+
+{% block content %}
+<!-- Hero Banner -->
+<section class="about-hero">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <div class="hero-badge mb-3">
+          <i class="fa-solid fa-graduation-cap"></i> Academic Supervised Machine Learning Project
+        </div>
+        <h1 class="display-6 fw-bold mb-3">About PropValue ML</h1>
+        <p class="lead text-white-50 mb-0" style="font-size:1.06rem;">
+          A clean, beginner-friendly, full-stack <strong>House Price Prediction System</strong> covering
+          all 10 stages of the Machine Learning lifecycle — from raw real-estate data cleaning in
+          <code>House_Data.csv</code> to real-time Flask predictions with SQLite logging.
+        </p>
+      </div>
+      <div class="col-lg-5">
+        <div class="row g-2">
+          <div class="col-6">
+            <div class="about-stat-chip">
+              <div class="fs-4 fw-bold text-white">13,320</div>
+              <div class="small text-white-50">Dataset Records</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="about-stat-chip">
+              <div class="fs-4 fw-bold text-white">10</div>
+              <div class="small text-white-50">ML Notebooks</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="about-stat-chip">
+              <div class="fs-4 fw-bold text-white">3</div>
+              <div class="small text-white-50">Regression Models</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="about-stat-chip">
+              <div class="fs-4 fw-bold text-white">6</div>
+              <div class="small text-white-50">Web App Pages</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container mb-5">
+  <!-- Introduction & Problem Statement -->
+  <div class="row g-4 mb-4">
+    <div class="col-lg-6">
+      <div class="ui-card">
+        <div class="icon-box icon-box-blue"><i class="fa-solid fa-circle-info"></i></div>
+        <h4 class="mb-2">Project Introduction</h4>
+        <p class="text-muted mb-0">
+          Buying or selling a home requires evaluating multiple interacting factors such as location,
+          total square footage, bedroom configuration (BHK), bathrooms, balconies, and possession status.
+          <strong>PropValue ML</strong> applies Supervised Machine Learning to learn these patterns directly
+          from historical property listings in <code>House_Data.csv</code> and presents the predictions
+          through an intuitive, modern web dashboard.
+        </p>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="ui-card">
+        <div class="icon-box icon-box-green"><i class="fa-solid fa-bullseye"></i></div>
+        <h4 class="mb-2">Problem Statement</h4>
+        <p class="text-muted mb-0">
+          Given structured property attributes — <code>location</code>, <code>area_type</code>,
+          <code>availability_status</code>, <code>total_sqft</code>, <code>bhk</code>, <code>bath</code>,
+          and <code>balcony</code> — accurately estimate the continuous residential selling price
+          (<code>price</code> in ₹ Lakhs). Because the output is numeric and historical labels are known,
+          this problem is solved as a <strong>Supervised Regression</strong> task.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Objectives -->
+  <div class="ui-card mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+      <h4 class="mb-0"><i class="fa-solid fa-list-check text-success me-2"></i>Project Objectives</h4>
+      <span class="badge bg-success-subtle text-success border border-success-subtle">End-to-End Pipeline</span>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="objective-item">
+          <span class="objective-num">01</span>
+          <div class="small text-muted">
+            <strong class="text-dark d-block mb-1">Real-World Data Cleaning</strong>
+            Parse formatted price strings (<code>₹ Lakh</code> / <code>₹ Crore</code>), handle <code>total_sqft</code> ranges &amp; land units, remove duplicates, and impute missing values.
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="objective-item">
+          <span class="objective-num">02</span>
+          <div class="small text-muted">
+            <strong class="text-dark d-block mb-1">Separate 10-Stage Notebooks</strong>
+            Organize every stage of the Machine Learning lifecycle into its own clean, beginner-friendly Jupyter Notebook file.
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="objective-item">
+          <span class="objective-num">03</span>
+          <div class="small text-muted">
+            <strong class="text-dark d-block mb-1">Leak-Free Preprocessing</strong>
+            Fit <code>ColumnTransformer</code> (scaling + one-hot encoding) strictly on training data so evaluation results remain honest.
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="objective-item">
+          <span class="objective-num">04</span>
+          <div class="small text-muted">
+            <strong class="text-dark d-block mb-1">Objective Model Evaluation</strong>
+            Compare three regression algorithms using test-set R², MAE, MSE, and RMSE, then tune and deploy the best performer via Flask + SQLite.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ML Algorithms -->
+  <div class="mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+      <h4 class="mb-0"><i class="fa-solid fa-microchip text-primary me-2"></i>Machine Learning Algorithms</h4>
+      <a href="{{ url_for('analytics_page') }}" class="btn btn-sm btn-outline-primary">
+        View Real Metrics <i class="fa-solid fa-arrow-right ms-1"></i>
+      </a>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="algo-card">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="mb-0">Linear Regression</h5>
+            <span class="badge bg-primary-subtle text-primary">Baseline</span>
+          </div>
+          <p class="small text-muted mb-3">
+            Fits a linear equation across encoded property features to minimize squared prediction errors.
+          </p>
+          <div class="small text-muted border-top pt-2">
+            <i class="fa-solid fa-check text-primary me-1"></i> Fast, simple, and highly interpretable benchmark.
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="algo-card algo-green">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="mb-0">Decision Tree</h5>
+            <span class="badge bg-success-subtle text-success">Non-Linear</span>
+          </div>
+          <p class="small text-muted mb-3">
+            Splits properties recursively with rule-based thresholds on area, location, and room counts.
+          </p>
+          <div class="small text-muted border-top pt-2">
+            <i class="fa-solid fa-check text-success me-1"></i> Captures non-linear interactions; tuned with GridSearchCV.
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="algo-card algo-navy">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="mb-0">Random Forest</h5>
+            <span class="badge bg-dark-subtle text-dark">Ensemble</span>
+          </div>
+          <p class="small text-muted mb-3">
+            Averages predictions from many diverse decision trees trained on bootstrapped subsets of data.
+          </p>
+          <div class="small text-muted border-top pt-2">
+            <i class="fa-solid fa-check text-dark me-1"></i> High accuracy, lower overfitting, feature importance scores.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10-Stage Lifecycle Overview Chips -->
+  <div class="ui-card mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+      <h4 class="mb-0"><i class="fa-solid fa-diagram-project text-success me-2"></i>10-Stage ML Lifecycle</h4>
+      <a href="{{ url_for('lifecycle_page') }}" class="btn btn-sm btn-emerald">
+        Explore Flowchart <i class="fa-solid fa-arrow-right ms-1"></i>
+      </a>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      {% for stage in stages %}
+      <a href="{{ url_for('lifecycle_page') }}" class="lifecycle-chip">
+        <strong class="text-success">{{ stage.number }}</strong> {{ stage.title }}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Tech Stack & Future Scope -->
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="ui-card">
+        <h5 class="mb-3"><i class="fa-solid fa-layer-group text-primary me-2"></i>Technology Stack</h5>
+        <div class="row g-2 small">
+          <div class="col-sm-6">
+            <div class="p-2 px-3 rounded bg-light border d-flex align-items-center gap-2">
+              <i class="fa-brands fa-python text-primary"></i> <span><strong>Python 3.11+</strong> &amp; Flask</span>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="p-2 px-3 rounded bg-light border d-flex align-items-center gap-2">
+              <i class="fa-solid fa-table text-success"></i> <span><strong>Pandas</strong> &amp; NumPy</span>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="p-2 px-3 rounded bg-light border d-flex align-items-center gap-2">
+              <i class="fa-solid fa-brain text-primary"></i> <span><strong>Scikit-learn</strong> &amp; Joblib</span>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="p-2 px-3 rounded bg-light border d-flex align-items-center gap-2">
+              <i class="fa-solid fa-chart-pie text-success"></i> <span><strong>Matplotlib</strong> &amp; Seaborn</span>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="p-2 px-3 rounded bg-light border d-flex align-items-center gap-2">
+              <i class="fa-solid fa-database text-secondary"></i> <span><strong>SQLite</strong> History DB</span>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="p-2 px-3 rounded bg-light border d-flex align-items-center gap-2">
+              <i class="fa-brands fa-bootstrap text-primary"></i> <span><strong>Bootstrap 5</strong> &amp; Chart.js</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="ui-card">
+        <h5 class="mb-3"><i class="fa-solid fa-rocket text-success me-2"></i>Future Scope</h5>
+        <ul class="list-unstyled text-muted small mb-0 d-grid gap-2">
+          <li><i class="fa-solid fa-arrow-right text-success me-2"></i>Integrate live real-estate listings and historical market trends.</li>
+          <li><i class="fa-solid fa-arrow-right text-success me-2"></i>Add geospatial coordinates and nearby amenities (metro, schools, hospitals).</li>
+          <li><i class="fa-solid fa-arrow-right text-success me-2"></i>Benchmark gradient boosting ensembles such as XGBoost and LightGBM.</li>
+          <li><i class="fa-solid fa-arrow-right text-success me-2"></i>Automate drift detection alerts and scheduled model retraining pipelines.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
